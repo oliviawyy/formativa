@@ -35,5 +35,10 @@ def deletar_registros(codigo):
     return redirect("/requisitos")
 
 
+@app.route("/requisitos/ativar/<codigos>/<status>")
+def mudar_status_requisitos (codigo, status):
+    mudar_requisitos(codigo, status)
+    return redirect("/admin")
+
 if __name__ == "__main__":
     app.run(debug=True)

@@ -49,3 +49,22 @@ def excluir_descricao(cod_requisitos:int) -> bool:
     except Exception as erro:
         print(erro)
         return False
+    
+
+def mudar_requisitos(codigo:int, status:bool ):
+        
+        conexao, cursor = Conexao.conectar()
+
+        cursor.execute("""
+                        
+                        UPDATE tb_requisitos SET ativo = %s
+                        WHERE codigo = %s
+                        
+                        """,
+
+                        [status, codigo]
+
+                        )
+        
+        conexao.commit()
+        conexao.close()
