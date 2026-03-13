@@ -57,8 +57,8 @@ def mudar_requisitos(codigo:int, status:bool ):
 
         cursor.execute("""
                         
-                        UPDATE tb_requisitos SET ativo = %s
-                        WHERE codigo = %s
+                        UPDATE tb_requisitos SET situacao = %s
+                        WHERE cod_requisito = %s
                         
                         """,
 

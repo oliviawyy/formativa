@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request, redirect
 import mysql.connector
-from model.select import recuperar_descricao, salvar_descricao, excluir_descricao
+from model.select import recuperar_descricao, salvar_descricao, excluir_descricao, mudar_requisitos
 
 app = Flask(__name__)
 
@@ -35,10 +35,10 @@ def deletar_registros(codigo):
     return redirect("/requisitos")
 
 
-@app.route("/requisitos/ativar/<codigos>/<status>")
+@app.route("/requisitos/ativar/<codigo>/<status>")
 def mudar_status_requisitos (codigo, status):
     mudar_requisitos(codigo, status)
-    return redirect("/admin")
+    return redirect("/requisitos")
 
 if __name__ == "__main__":
     app.run(debug=True)
