@@ -51,6 +51,7 @@ def excluir_descricao(cod_requisitos:int) -> bool:
         return False
     
 
+# atualizar
 def mudar_requisitos(codigo:int, status:bool ):
         
         conexao, cursor = Conexao.conectar()
